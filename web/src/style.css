@@ -95,3 +95,26 @@ textarea { resize: vertical; }
 .skills td { padding: 2px 4px; border-bottom: 1px solid var(--line); }
 .skills td input { width: 80px; padding: 4px 6px; }
 .skills tr.raised td:first-child { color: var(--accent); }
+.relations { height: 100%; display: flex; }
+.relations-canvas { flex: 1; position: relative; min-width: 0; }
+.relations-toolbar { position: absolute; top: 12px; left: 12px; display: flex; gap: 12px; align-items: center; z-index: 5; }
+.hint { font-size: 0.85rem; }
+.react-flow { --xy-background-color: var(--bg); }
+.react-flow__controls button { background: var(--panel); color: var(--text); border-color: var(--line); fill: var(--text); }
+.react-flow__minimap { background: var(--panel); }
+.npc-node { min-width: 140px; max-width: 220px; background: var(--panel); border: 2px solid; border-radius: 8px; overflow: hidden; font-size: 0.85rem; }
+.npc-node.selected { box-shadow: 0 0 0 2px var(--accent); }
+.npc-node.npc-死亡 { opacity: 0.55; }
+.npc-node.npc-死亡 .npc-name { text-decoration: line-through; }
+.npc-name { padding: 6px 10px; font-weight: bold; color: #fff; }
+.npc-sub { padding: 4px 10px; color: var(--muted); }
+.npc-status { color: var(--danger); }
+.pc-badge { font-size: 0.7rem; background: var(--accent); color: #000; border-radius: 4px; padding: 0 4px; margin-right: 6px; }
+.npc-node .react-flow__handle { width: 8px; height: 8px; background: var(--muted); border: none; opacity: 0; }
+.npc-node:hover .react-flow__handle, .react-flow__handle.connectingfrom { opacity: 1; }
+.side-panel { width: 340px; border-left: 1px solid var(--line); background: var(--panel); padding: 16px; overflow-y: auto; }
+.panel-fields { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.color-row { display: flex; gap: 6px; }
+.swatch { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 2px solid transparent; }
+.swatch.active { border-color: var(--text); }
+.react-flow__controls-button svg { fill: var(--text); }
