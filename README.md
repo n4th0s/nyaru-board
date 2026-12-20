@@ -51,12 +51,13 @@ npm start                    # http://<ラズパイのIP>:8080 で動作確認
 
 ### 3. 自動起動（systemd）
 
-`deploy/nyaru-board.service` のユーザ名とパスを環境に合わせて直してから:
+リポジトリのフォルダで、普段使うユーザのまま実行します（途中で sudo のパスワードを聞かれます）。
 
 ```sh
-sudo cp deploy/nyaru-board.service /etc/systemd/system/
-sudo systemctl enable --now nyaru-board
+sh deploy/install-service.sh
 ```
+
+実行したユーザとフォルダの場所に合わせて `/etc/systemd/system/nyaru-board.service` を作り、起動します。
 
 ### 4. Tailscale Funnel でインターネットに公開する
 
