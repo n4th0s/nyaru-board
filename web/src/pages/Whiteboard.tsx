@@ -17,6 +17,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type * as Y from "yjs";
 import { useSharedDoc } from "../collab.ts";
 import { colorFor, getDisplayName } from "../identity.ts";
+import { useTheme } from "../theme.tsx";
 
 const LOCAL = Symbol("local");
 
@@ -43,6 +44,7 @@ function WhiteboardCanvas({ doc, provider }: { doc: Y.Doc; provider: NonNullable
   const yElements = useMemo(() => doc.getMap<OrderedExcalidrawElement>("elements"), [doc]);
   const yFiles = useMemo(() => doc.getMap<BinaryFileData>("files"), [doc]);
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
+  const { theme } = useTheme();
   // 各要素について、同期済みのバージョン番号を覚えておき、変わったものだけ送る
   const knownVersions = useRef(new Map<string, number>());
 
@@ -134,7 +136,7 @@ function WhiteboardCanvas({ doc, provider }: { doc: Y.Doc; provider: NonNullable
         onChange={onChange}
         isCollaborating
         langCode="ja-JP"
-        theme="dark"
+        theme={theme}
         onPointerUpdate={({ pointer, button }) => {
           const now = Date.now();
           if (now - lastPointerSent.current < 40) return;

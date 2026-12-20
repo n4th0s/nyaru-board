@@ -2,10 +2,11 @@
   "name": "web",
   "version": "1.0.0",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "npm run fonts && vite",
+    "build": "npm run fonts && tsc && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "fonts": "node scripts/copy-excalidraw-fonts.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

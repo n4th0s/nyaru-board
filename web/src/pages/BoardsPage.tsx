@@ -1,6 +1,7 @@
 import { NavLink, useNavigate, useParams } from "react-router";
 import * as Y from "yjs";
 import { useSharedDoc, useYObserve } from "../collab.ts";
+import { useResizableWidth } from "../Splitter.tsx";
 import { Whiteboard } from "./Whiteboard.tsx";
 
 type BoardMeta = { id: string; title: string; deleted?: boolean };
@@ -11,6 +12,7 @@ export function BoardsPage() {
   useYObserve(boards);
   const { boardId } = useParams();
   const navigate = useNavigate();
+  const { width: sidebarWidth, splitter } = useResizableWidth("nyaru-board-sidebar-width", 260);
 
   if (!shared?.synced || !boards) return <div className="center">接続中…</div>;
 
@@ -47,7 +49,7 @@ export function BoardsPage() {
 
   return (
     <div className="boards">
-      <aside className="sidebar">
+      <aside className="sidebar" style={{ width: sidebarWidth }}>
         <button onClick={addBoard}>＋ ボードを追加</button>
         <ul className="board-list">
           {active.map((b, i) => (
@@ -76,6 +78,7 @@ export function BoardsPage() {
           </details>
         )}
       </aside>
+      {splitter}
       <section className="board-area">
         {current ? (
           <Whiteboard key={current.id} boardId={current.id} />

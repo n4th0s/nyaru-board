@@ -40,8 +40,8 @@ app.all("/api/*", (c) => c.json({ error: "not found" }, 404));
 if (existsSync(config.webDist)) {
   const root = path.relative(process.cwd(), config.webDist) || ".";
   app.use("/*", serveStatic({ root }));
-  const indexHtml = readFileSync(path.join(config.webDist, "index.html"), "utf8");
-  app.get("*", (c) => c.html(indexHtml));
+  // 再ビルドで中身が変わるので毎回読み込む
+  app.get("*", (c) => c.html(readFileSync(path.join(config.webDist, "index.html"), "utf8")));
 } else {
   app.get("*", (c) => c.text("画面がビルドされていません。`npm run build` を実行してください。", 503));
 }
