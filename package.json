@@ -1,12 +1,19 @@
 {
   "name": "nyaru-board",
   "private": true,
-  "workspaces": ["server", "web"],
+  "workspaces": [
+    "server",
+    "web"
+  ],
   "scripts": {
     "dev": "npm run dev -w server & npm run dev -w web",
     "build": "npm run build -w web",
     "start": "npm run start -w server",
     "hash-password": "npm run hash-password -w server --",
     "typecheck": "npm run typecheck -w server && npm run typecheck -w web"
+  },
+  "overrides": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

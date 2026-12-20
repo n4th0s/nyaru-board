@@ -1,6 +1,7 @@
 import { NavLink, useNavigate, useParams } from "react-router";
 import * as Y from "yjs";
 import { useSharedDoc, useYObserve } from "../collab.ts";
+import { Whiteboard } from "./Whiteboard.tsx";
 
 type BoardMeta = { id: string; title: string; deleted?: boolean };
 
@@ -77,7 +78,7 @@ export function BoardsPage() {
       </aside>
       <section className="board-area">
         {current ? (
-          <div className="placeholder">「{current.title}」のホワイトボードは次の段階で実装します。</div>
+          <Whiteboard key={current.id} boardId={current.id} />
         ) : (
           <div className="placeholder">左の一覧からボードを選ぶか、追加してください。</div>
         )}
