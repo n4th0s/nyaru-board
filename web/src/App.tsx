@@ -44,7 +44,7 @@ export function App() {
         <Routes>
           <Route path="/boards/:boardId?" element={<BoardsPage />} />
           <Route path="/relations" element={<RelationsPage />} />
-          <Route path="/characters" element={<CharactersPage />} />
+          <Route path="/characters/:charId?" element={<CharactersPage />} />
           <Route path="*" element={<Navigate to="/boards" replace />} />
         </Routes>
       </main>
