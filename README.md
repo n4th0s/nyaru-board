@@ -1,0 +1,79 @@
+# ニャル様鯖（nyaru-board）
+
+クトゥルフ神話TRPG（6版）の長編シナリオで得た情報を、プレイヤー4人で同時に書き込み・整理するためのサイトです。
+
+- ボード：情報を書き込むホワイトボード（追加・名前変更・並べ替え・ゴミ箱）
+- NPC相関図：NPCと関係を図で管理（予定）
+- キャラクタ：プレイヤーキャラクタの管理（予定）
+
+## 構成
+
+| 役割 | 技術 |
+|---|---|
+| 画面 | React + TypeScript + Vite |
+| 同時編集 | Yjs + Hocuspocus（WebSocket） |
+| サーバー | Node.js（Hono + Hocuspocus を1プロセスで） |
+| データ保存 | SQLite（Node.js 標準の `node:sqlite`。ネイティブビルド不要） |
+| ログイン | 共有 admin アカウント1つ。パスワードは scrypt ハッシュで保存し、ログイン後は署名付きトークン |
+| 公開 | Raspberry Pi 1台 + Tailscale Funnel |
+
+画面とAPIと同時編集の通信は、すべて同じサーバー（既定は8080番ポート）から配信します。
+
+## 開発
+
+Node.js 22.13 以上が必要です。
+
+```sh
+npm install
+npm run hash-password        # パスワードを入力 → 出てきた行を server/.env に書く
+npm run dev                  # http://localhost:5173 で画面、8080 でサーバーが起動
+```
+
+## Raspberry Pi での運用
+
+### 1. Node.js 22 を入れる
+
+```sh
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
+### 2. 取得してビルドする
+
+```sh
+git clone <このリポジトリ> ~/nyaru-board
+cd ~/nyaru-board
+npm install
+npm run build
+npm run hash-password        # 出てきた行を server/.env に書く
+npm start                    # http://<ラズパイのIP>:8080 で動作確認
+```
+
+### 3. 自動起動（systemd）
+
+`deploy/nyaru-board.service` のユーザ名とパスを環境に合わせて直してから:
+
+```sh
+sudo cp deploy/nyaru-board.service /etc/systemd/system/
+sudo systemctl enable --now nyaru-board
+```
+
+### 4. Tailscale Funnel でインターネットに公開する
+
+```sh
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+sudo tailscale funnel --bg 8080
+```
+
+`https://<ラズパイ名>.<tailnet名>.ts.net` のような固定URLで公開されます。初回は Tailscale の管理画面で Funnel の有効化を求められることがあります。
+
+### バックアップ
+
+データは `server/data/nyaru-board.sqlite` に入っています。サーバーを止めてこのファイルをコピーすればバックアップになります。
+
+### 更新
+
+```sh
+cd ~/nyaru-board && git pull && npm install && npm run build && sudo systemctl restart nyaru-board
+```
