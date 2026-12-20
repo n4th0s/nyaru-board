@@ -3,3 +3,5 @@ web/dist/
 server/data/
 server/.env
 web/public/fonts/
+web/.dist-next/
+web/.dist-old/

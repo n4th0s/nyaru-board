@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "npm run fonts && vite",
-    "build": "npm run fonts && tsc && vite build",
+    "build": "npm run fonts && vite build --outDir .dist-next --emptyOutDir && node scripts/swap-dist.mjs",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "fonts": "node scripts/copy-excalidraw-fonts.mjs"
+    "fonts": "node scripts/copy-excalidraw-fonts.mjs",
+    "check": "tsc && npm run build"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

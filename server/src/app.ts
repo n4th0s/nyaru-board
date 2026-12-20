@@ -37,11 +37,13 @@ app.get("/api/me", (c) => {
 app.all("/api/*", (c) => c.json({ error: "not found" }, 404));
 
 // ビルド済みの画面を配信（SPAなので未知のパスは index.html を返す）
-if (existsSync(config.webDist)) {
-  const root = path.relative(process.cwd(), config.webDist) || ".";
-  app.use("/*", serveStatic({ root }));
+const root = path.relative(process.cwd(), config.webDist) || ".";
+app.use("/*", serveStatic({ root }));
+app.get("*", (c) => {
   // 再ビルドで中身が変わるので毎回読み込む
-  app.get("*", (c) => c.html(readFileSync(path.join(config.webDist, "index.html"), "utf8")));
-} else {
-  app.get("*", (c) => c.text("画面がビルドされていません。`npm run build` を実行してください。", 503));
-}
+  const indexPath = path.join(config.webDist, "index.html");
+  if (!existsSync(indexPath)) {
+    return c.text("画面がビルドされていません。`npm run build` を実行してください。", 503);
+  }
+  return c.html(readFileSync(indexPath, "utf8"));
+});

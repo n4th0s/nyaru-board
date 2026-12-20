@@ -76,5 +76,7 @@ sudo tailscale funnel --bg 8080
 ### 更新
 
 ```sh
-cd ~/nyaru-board && git pull && npm install && npm run build && sudo systemctl restart nyaru-board
+git pull && npm install && npm run build && sudo systemctl restart nyaru-board
 ```
+
+（リポジトリのフォルダで実行します。`npm run build` は成功したときだけ画面を入れ替えるので、途中で失敗しても前の画面が残ります。型チェックも行うときは `npm run check -w web`）
