@@ -44,15 +44,15 @@ input {
 .login-card label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--muted); }
 .error { color: var(--danger); margin: 0; font-size: 0.9rem; }
 .layout { height: 100vh; display: flex; flex-direction: column; }
-.header { display: flex; align-items: center; gap: 24px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
-.logo { font-size: 1.1rem; margin: 0; }
-.tabs { display: flex; gap: 4px; flex: 1; }
-.tabs a { color: var(--muted); text-decoration: none; padding: 14px 12px; border-bottom: 2px solid transparent; }
+.header { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--panel); flex-shrink: 0; }
+.logo { font-size: 0.95rem; font-weight: bold; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; flex: 1; height: 100%; }
+.tabs a { color: var(--muted); text-decoration: none; padding: 0 12px; display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; }
 .tabs a.active { color: var(--text); border-bottom-color: var(--accent); }
 .link-button { background: none; border: none; color: var(--muted); }
 .main { flex: 1; min-height: 0; }
 .placeholder { height: 100%; display: grid; place-items: center; color: var(--muted); padding: 24px; }
-.boards { height: 100%; display: flex; }
+.boards { height: 100%; display: flex; position: relative; }
 .sidebar { flex-shrink: 0; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
 .board-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .board-list li { display: flex; align-items: center; gap: 4px; justify-content: space-between; }
@@ -62,7 +62,7 @@ input {
 .board-list li:hover .row-actions { display: flex; }
 .row-actions button { padding: 2px 6px; font-size: 0.8rem; }
 .trash summary { color: var(--muted); cursor: pointer; font-size: 0.9rem; }
-.board-area { flex: 1; min-width: 0; }
+.board-area { flex: 1; min-width: 0; position: relative; }
 .whiteboard { height: 100%; }
 .display-name { color: var(--muted); font-size: 0.9rem; }
 .muted { color: var(--muted); }
@@ -140,3 +140,34 @@ body.resizing .board-area { pointer-events: none; }
 .group-frame.selected { border-style: solid; }
 .group-label { position: absolute; top: 6px; left: 10px; font-weight: bold; font-size: 0.9rem; }
 .react-flow__node-group { background: none; border: none; padding: 0; box-shadow: none !important; }
+
+/* ユーザメニュー */
+.user-menu { position: relative; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; padding: 0; border: none; color: #fff; font-weight: bold; }
+.menu { position: absolute; right: 0; top: 38px; z-index: 50; min-width: 200px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+.menu-name { padding: 6px 10px; color: var(--muted); font-size: 0.85rem; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.menu button { border: none; background: none; text-align: left; padding: 8px 10px; }
+.menu button:hover { background: var(--line); }
+
+/* ボード一覧の開閉 */
+.sidebar-head { display: flex; gap: 6px; }
+.add-board { flex: 1; }
+.icon-button { padding: 4px 10px; }
+.sidebar-open { position: absolute; z-index: 10; bottom: 12px; left: 50%; transform: translateX(-50%); max-width: 70%; display: flex; gap: 6px; align-items: center; background: var(--panel); box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.sidebar-open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.4); z-index: 19; }
+.boards.mobile .sidebar { position: absolute; z-index: 20; top: 0; bottom: 0; left: 0; width: min(300px, 85vw); background: var(--panel); box-shadow: 4px 0 16px rgba(0,0,0,0.3); }
+.boards.mobile .row-actions { display: flex; }
+
+@media (max-width: 720px) {
+  .header { gap: 8px; padding: 0 8px; }
+  .logo { display: none; }
+  .tabs a { padding: 0 10px; font-size: 0.95rem; }
+  .char-sheet, .side-panel { position: fixed; inset: 44px 0 0 0; width: auto; z-index: 30; border-left: none; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .grid.stats { grid-template-columns: repeat(2, 1fr); }
+  .characters-list { padding: 10px; }
+  .relations-toolbar { flex-wrap: wrap; right: 12px; }
+  .relations-toolbar .hint { display: none; }
+  .react-flow__minimap { display: none; }
+}
