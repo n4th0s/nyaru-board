@@ -171,3 +171,37 @@ body.resizing .board-area { pointer-events: none; }
   .relations-toolbar .hint { display: none; }
   .react-flow__minimap { display: none; }
 }
+
+/* ダイス */
+.dice-toggle { padding: 3px 10px; white-space: nowrap; }
+.dice-toggle[aria-pressed="true"] { border-color: var(--accent); }
+.dice-panel { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: 400px; max-height: calc(100dvh - 60px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+.dice-loading { padding: 32px; text-align: center; color: var(--muted); }
+.dice-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 14px; cursor: move; touch-action: none; user-select: none; }
+.dice-head button { border: none; background: none; }
+.dice-tray { position: relative; aspect-ratio: 4 / 3; background: #17352b; touch-action: none; cursor: grab; user-select: none; }
+.dice-tray.holding { cursor: grabbing; }
+.dice-tray canvas { display: block; width: 100%; height: 100%; }
+.dice-hint { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 0.8rem; color: #d5e5dc; pointer-events: none; }
+.dice-body { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.dice-result { min-height: 58px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.dice-result strong { font-size: 1.9rem; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dice-result strong.many { font-size: 1.15rem; }
+.dice-kinds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.dice-kinds button { padding: 8px 0; }
+.dice-kinds button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: bold; }
+.dice-throw { display: flex; align-items: center; gap: 8px; }
+.dice-throw output { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+.dice-throw .step { width: 40px; padding: 8px 0; }
+.dice-throw .throw { flex: 1; padding: 8px 0; font-weight: bold; }
+.dice-log { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--line); max-height: 130px; overflow-y: auto; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
+.dice-log li { display: flex; gap: 8px; align-items: baseline; }
+.dice-log .who { font-weight: bold; max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; }
+.dice-log .who::before { content: "●"; color: var(--who); margin-right: 4px; }
+.dice-log .what { flex: 1; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .dice-toggle span { display: none; }
+  .dice-panel { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-height: calc(100dvh - 44px); border-radius: 12px 12px 0 0; }
+  .dice-head { cursor: default; }
+  .dice-log { max-height: 84px; }
+}
