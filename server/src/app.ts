@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
+import { compress } from "hono/compress";
 import { checkCredentials, clearFailures, isLockedOut, issueToken, recordFailure, verifyToken } from "./auth.ts";
 import { config } from "./config.ts";
 
@@ -38,6 +39,8 @@ app.all("/api/*", (c) => c.json({ error: "not found" }, 404));
 
 // ビルド済みの画面を配信（SPAなので未知のパスは index.html を返す）
 const root = path.relative(process.cwd(), config.webDist) || ".";
+// 物理演算などの大きなファイルを、回線の遅い端末でも読み込みやすくする
+app.use("/assets/*", compress());
 app.use("/*", serveStatic({ root }));
 app.get("*", (c) => {
   // 再ビルドで中身が変わるので毎回読み込む
